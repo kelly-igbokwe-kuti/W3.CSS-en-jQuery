@@ -6,12 +6,41 @@
 <link rel="stylesheet" href="https://www.w3schools.com/w3css/6/w3.css">
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
+<style>
+  body.dark-mode {
+    background-color: #222;
+    color: #fff;
+  }
+
+  body.dark-mode .w3-top {
+    background-color: #333 !important;
+    color: #fff;
+  }
+
+  body.dark-mode .w3-text-grey {
+    color: #ddd !important;
+  }
+
+  body.dark-mode .w3-light-grey {
+    background-color: #444 !important;
+    color: #fff !important;
+  }
+</style>
+
 <script>
 $(document).ready(function(){
   $("h3").hover(function(){
     $(this).css("background-color", "yellow");
     }, function(){
     $(this).css("background-color", "");
+  });
+
+  $("#light-mode").click(function(){
+    $("body").removeClass("dark-mode");
+  });
+
+  $("#dark-mode").click(function(){
+    $("body").addClass("dark-mode");
   });
 });
 </script>
@@ -24,9 +53,9 @@ $(document).ready(function(){
     <a href="#about" class="w3-button">About</a>
     <a href="#contact" class="w3-button">Contact</a>
 
-  <nav class="w3-flex w3-hide-small" style="margin-left:auto">
-    <a class="w3-button">Lichte modus</a>
-    <a class="w3-button">Donkere modus</a>
+  <nav class="w3-flex" style="margin-left:auto">
+    <button type="button" id="light-mode" class="w3-button">Lichte modus</button>
+    <button type="button" id="dark-mode" class="w3-button">Donkere modus</button>
   </nav>
 
 </div>
@@ -99,8 +128,6 @@ style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
 
 </div>
 </section>
-
-
 
 </body>
 </html>
